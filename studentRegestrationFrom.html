@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Multi Step Form</title>
+
+    <script>
+        function showStep2() {
+            // copy values to summary
+            document.getElementById("sName").innerHTML =
+                document.getElementById("name").value;
+
+            document.getElementById("sEmail").innerHTML =
+                document.getElementById("email").value;
+
+            // hide step 1, show step 2
+            document.getElementById("step1").style.display = "none";
+            document.getElementById("step2").style.display = "block";
+        }
+
+        function showStep1() {
+            // back to step 1
+            document.getElementById("step1").style.display = "block";
+            document.getElementById("step2").style.display = "none";
+        }
+    </script>
+
+</head>
+
+<body>
+
+<h2>Student Registration Form</h2>
+
+<!-- Step 1 -->
+<div id="step1">
+    <h3>Step 1: Enter Details</h3>
+
+    Name: <input type="text" id="name"><br><br>
+    Email: <input type="email" id="email"><br><br>
+
+    <button onclick="showStep2()">Next</button>
+</div>
+
+<!-- Step 2 -->
+<div id="step2" style="display:none;">
+    <h3>Step 2: Summary</h3>
+
+    Name: <span id="sName"></span><br><br>
+    Email: <span id="sEmail"></span><br><br>
+
+    <button onclick="showStep1()">Back</button>
+</div>
+
+</body>
+</html>
